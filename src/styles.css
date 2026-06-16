@@ -1,0 +1,163 @@
+:root {
+  color: #231f20;
+  background: #ffffff;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 14px;
+  background: #ffffff;
+}
+
+.game-shell {
+  width: min(1120px, calc(100vw - 28px), calc(100vh - 28px));
+}
+
+.game-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  outline: 1px solid #e7e0dc;
+  outline-offset: -1px;
+}
+
+.game-message {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #39312f;
+  font-size: 14px;
+}
+
+.game-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  gap: 8px;
+}
+
+.game-control-button {
+  min-width: 46px;
+  height: 38px;
+  border: 1px solid #231f20;
+  border-radius: 8px;
+  color: #231f20;
+  background: #ffffff;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.game-control-button:hover {
+  background: #f6f1ee;
+}
+
+.game-control-button:focus-visible {
+  outline: 2px solid #1298ff;
+  outline-offset: 2px;
+}
+
+.debug-panel {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: grid;
+  gap: 8px;
+  width: min(270px, calc(100% - 86px));
+  padding: 10px;
+  border: 1px solid #231f20;
+  border-radius: 8px;
+  color: #231f20;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.debug-row {
+  display: grid;
+  grid-template-columns: 42px 1fr 38px;
+  align-items: center;
+  gap: 8px;
+}
+
+.debug-row input {
+  width: 100%;
+  accent-color: #231f20;
+}
+
+.debug-row output {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@supports (height: 100dvh) {
+  .game-shell {
+    width: min(1120px, calc(100dvw - 28px), calc(100dvh - 28px));
+  }
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    padding: 12px;
+  }
+
+  .game-shell {
+    width: min(calc(100vw - 72px), calc(100vh - 24px));
+  }
+
+  .game-controls {
+    position: fixed;
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .game-control-button {
+    min-width: 42px;
+    height: 36px;
+  }
+
+  .debug-panel {
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    width: min(260px, calc(100vw - 66px));
+  }
+}
